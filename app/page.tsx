@@ -1,65 +1,94 @@
-import Image from "next/image";
+'use client';
 
-export default function Home() {
+import { useState } from 'react';
+import TopBar from '@/components/TopBar';
+import DashboardTab from '@/components/tabs/DashboardTab';
+import CertificationTab from '@/components/tabs/CertificationTab';
+import ScheduleTab from '@/components/tabs/ScheduleTab';
+import EvidenceTab from '@/components/tabs/EvidenceTab';
+
+type Tab = 'dashboard' | 'certification' | 'schedule' | 'evidence';
+
+const tabs: { id: Tab; label: string; icon: React.ReactNode }[] = [
+  {
+    id: 'dashboard',
+    label: 'ダッシュボード',
+    icon: (
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+        <rect x="1" y="1" width="4" height="4" rx="0.5" stroke="currentColor" strokeWidth="1.2" />
+        <rect x="7" y="1" width="4" height="4" rx="0.5" stroke="currentColor" strokeWidth="1.2" />
+        <rect x="1" y="7" width="4" height="4" rx="0.5" stroke="currentColor" strokeWidth="1.2" />
+        <rect x="7" y="7" width="4" height="4" rx="0.5" stroke="currentColor" strokeWidth="1.2" />
+      </svg>
+    ),
+  },
+  {
+    id: 'certification',
+    label: '認定チェック',
+    icon: (
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+        <rect x="1" y="1" width="10" height="10" rx="1" stroke="currentColor" strokeWidth="1.2" />
+        <path d="M3.5 6l2 2 3-3" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    ),
+  },
+  {
+    id: 'schedule',
+    label: 'スケジュール',
+    icon: (
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+        <rect x="1" y="2" width="10" height="9" rx="1" stroke="currentColor" strokeWidth="1.2" />
+        <path d="M1 5h10M4 1v2M8 1v2" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+      </svg>
+    ),
+  },
+  {
+    id: 'evidence',
+    label: 'エビデンス',
+    icon: (
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+        <path d="M3 1h5l3 3v7H1V1h2Z" stroke="currentColor" strokeWidth="1.2" />
+        <path d="M7 1v3h3" stroke="currentColor" strokeWidth="1.2" />
+        <path d="M3 6.5h6M3 8.5h4" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+      </svg>
+    ),
+  },
+];
+
+export default function HomePage() {
+  const [activeTab, setActiveTab] = useState<Tab>('dashboard');
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <div className="min-h-screen bg-gray-100 py-8 px-4">
+      <div className="max-w-[680px] mx-auto bg-gray-50 rounded-2xl border border-gray-200 overflow-hidden shadow-sm">
+        <TopBar />
+
+        {/* Tab navigation */}
+        <div className="bg-white border-b border-gray-200 flex px-4">
+          {tabs.map((tab) => (
+            <button
+              key={tab.id}
+              onClick={() => setActiveTab(tab.id)}
+              className={`flex items-center gap-1.5 text-[12px] px-3.5 py-2.5 border-b-2 transition-colors whitespace-nowrap ${
+                activeTab === tab.id
+                  ? 'text-[#1D9E75] border-[#1D9E75] font-medium'
+                  : 'text-gray-400 border-transparent hover:text-gray-600'
+              }`}
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+              {tab.icon}
+              {tab.label}
+            </button>
+          ))}
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        {/* Tab content */}
+        <div className="p-4">
+          {activeTab === 'dashboard' && <DashboardTab />}
+          {activeTab === 'certification' && <CertificationTab />}
+          {activeTab === 'schedule' && <ScheduleTab />}
+          {activeTab === 'evidence' && <EvidenceTab />}
         </div>
-      </main>
+      </div>
     </div>
   );
 }
